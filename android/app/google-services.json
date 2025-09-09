@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "816748665450",
+    "project_id": "mellitus-709aa",
+    "storage_bucket": "mellitus-709aa.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:816748665450:android:cc4c180b9d426e32d7c813",
+        "android_client_info": {
+          "package_name": "com.aley.mellitus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFt4b2dgW7DF1twsgYhD1Ik2d49_EN2TA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

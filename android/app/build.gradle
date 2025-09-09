@@ -1,0 +1,67 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "dev.flutter.flutter-gradle-plugin"   // Flutter APP plugin (yeni)
+    id "com.google.gms.google-services"      // Firebase kullanıyorsun
+    // id "com.google.firebase.crashlytics"  // Crashlytics kullanıyorsan aç
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader("UTF-8") { reader -> localProperties.load(reader) }
+}
+
+def flutterVersionCode = localProperties.getProperty("flutter.versionCode") ?: "1"
+def flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "1.0"
+
+android {
+    namespace "com.aley.mellitus"
+
+    // AGP 8.x ve Flutter’ın JDK17 gereksinimi ile uyumlu tut
+    compileSdkVersion 36
+
+    defaultConfig {
+        applicationId "com.aley.mellitus"
+        minSdkVersion 26
+        targetSdkVersion 36
+
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+
+        multiDexEnabled true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    buildTypes {
+        release {
+            // Şimdilik debug imzası; kendi release imzanı ekleyebilirsin
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
+        }
+        debug { }
+    }
+
+    // Eski şablondan gelen "sourceSets/main.java.srcDirs += 'src/main/kotlin'"
+    // artık gerekmiyor; Android Studio otomatik görüyor.
+}
+
+flutter {
+    // Proje kökü
+    source "../.."
+}
+
+dependencies {
+    // Kotlin stdlib’i ayrıca eklemene gerek yok; plugin otomatik ekler.
+    // Multidex için AndroidX sürümünü kullan:
+    implementation "androidx.multidex:multidex:2.0.1"
+}

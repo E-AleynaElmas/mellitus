@@ -1,0 +1,1 @@
+enum PickPhotos { camera, gallery }
